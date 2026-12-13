@@ -1,0 +1,24 @@
+databases:
+  - name: rewear-db
+    plan: free
+    databaseName: rewear
+    user: rewear
+
+services:
+  - type: web
+    name: rewear
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn ReWear.wsgi:application
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rewear-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: "3.12.8"

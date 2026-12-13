@@ -1,0 +1,1 @@
+{% extends 'marketplace/base.html' %}{% block content %}<div class="page-heading compact"><p class="eyebrow">YOUR SHORTLIST</p><h1>Saved <em>finds.</em></h1></div><div class="product-grid">{% for product in products %}{% include 'marketplace/product_card.html' %}{% empty %}<div class="empty-state">Nothing saved yet. Keep exploring.</div>{% endfor %}</div>{% endblock %}

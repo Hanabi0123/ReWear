@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ReWear — Pre-loved, Re-loved{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'marketplace/style.css' %}">
+</head><body>
+<div class="topline">GOOD FINDS. BETTER CYCLES. <span>SECONDHAND, FIRST CHOICE.</span></div>
+<header class="site-header">
+<a class="brand" href="{% url 'home' %}"><span class="brand-mark">R</span><span>re<span class="brand-light">wear</span><small>PRE-LOVED MARKETPLACE</small></span></a>
+<form class="search" action="{% url 'shop' %}" method="get"><input name="q" placeholder="Search clothing, shoes, accessories..." value="{{ request.GET.q }}"><button>Search</button></form>
+<nav><a href="{% url 'shop' %}">Shop</a>
+{% if user.is_authenticated %}
+<a href="{% url 'favorites' %}">Saved</a><a href="{% url 'cart' %}">Cart</a>
+<div class="nav-menu"><a class="nav-user-trigger" href="{% url 'profile' %}">{{ user.display_name|default:user.username }} ▾</a>
+<div class="dropdown">{% if user.is_staff or user.is_superuser %}<a href="{% url 'admin_dashboard' %}">Admin dashboard</a>{% else %}<span class="dropdown-label">CLIENT ACCOUNT</span>
+<form method="post" action="{% url 'switch_mode' %}">{% csrf_token %}<input type="hidden" name="mode" value="buyer"><button class="dropdown-action {% if user.role == 'buyer' %}current-mode{% endif %}">Switch to Customer mode{% if user.role == 'buyer' %} ✓{% endif %}</button></form>
+<form method="post" action="{% url 'switch_mode' %}">{% csrf_token %}<input type="hidden" name="mode" value="seller"><button class="dropdown-action {% if user.role == 'seller' %}current-mode{% endif %}">Switch to Seller mode{% if user.role == 'seller' %} ✓{% endif %}</button></form>{% if user.role == 'seller' %}<a href="{% url 'seller_dashboard' %}">Seller studio</a>{% endif %}{% endif %}
+<a href="{% url 'profile' %}">My profile</a><a href="{% url 'order_list' %}">Orders</a><a href="{% url 'address_book' %}">Addresses</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link-button">Sign out</button></form></div></div>
+{% else %}<a href="{% url 'login' %}">Sign in</a><a class="nav-cta" href="{% url 'register' %}">Join ReWear</a>{% endif %}
+</nav></header>
+{% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer><div class="footer-brand">re<span>wear</span></div><p>Give good clothes another story.</p><div class="footer-links"><a href="{% url 'shop' %}">Shop</a><a href="{% url 'register' %}">Sell with us</a>{% if user.is_staff or user.is_superuser %}<a href="{% url 'admin_dashboard' %}">Admin dashboard</a>{% endif %}</div><small>© {% now "Y" %} ReWear Marketplace · Built for a more circular closet.</small></footer>
+<script src="{% static 'marketplace/app.js' %}"></script>
+</body></html>
